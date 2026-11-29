@@ -10,6 +10,8 @@
  * Per i testi disegnati su canvas o scritti lettera per lettera, gli script chiamano
  * window.i18n.t('testo italiano') prima di usarli.
  *
+ * Prima visita: inglese. La scelta fatta col pulsante resta salvata (localStorage 'dj-lang').
+ *
  * API: window.i18n = { lang, t(str), set(lang), toggle() }
  *       evento 'dj-lang' su window con detail.lang a ogni cambio.
  */
@@ -41,11 +43,12 @@
     return out == null ? str : out;
   }
 
-  // ---- lingua iniziale: scelta salvata, altrimenti quella del browser
+  // ---- lingua iniziale: la scelta salvata, altrimenti inglese per tutti
+  //      (il sito è scritto in italiano, ma chi arriva la prima volta lo vede in inglese;
+  //       il fumetto sotto IT / EN avvisa che si può passare all'italiano)
   let saved = null;
   try { saved = localStorage.getItem(STORE); } catch (e) { saved = null; }
-  const browserIt = /^it\b/i.test((navigator.languages && navigator.languages[0]) || navigator.language || 'it');
-  let lang = saved === 'en' || saved === 'it' ? saved : (browserIt ? 'it' : 'en');
+  let lang = saved === 'en' || saved === 'it' ? saved : 'en';
 
   // ---- memoria degli originali
   const textOrig = new WeakMap();   // nodo di testo -> { it, en }
@@ -175,20 +178,30 @@
     initHint();
   }
 
-  // ---- fumetto d'avviso: alla prima visita, finita l'intro, indica il pulsante IT / EN.
-  //      Una volta sola per visitatore; si chiude da solo, con la X o cambiando lingua.
-  const HINT = 'dj-lang-hint';
+  // ---- fumetto d'avviso: finita l'intro, indica il pulsante IT / EN.
+  //      Compare a ogni visita (una volta per sessione) finché il visitatore non usa davvero
+  //      il pulsante della lingua: da lì in poi non serve più. Si chiude da solo dopo 12 s,
+  //      con la X o cambiando lingua.
+  const HINT_DONE = 'dj-lang-used';     // localStorage: ha già cambiato lingua almeno una volta
+  const HINT_SEEN = 'dj-lang-hint';     // sessionStorage: già mostrato in questa visita
   function initHint() {
     const btn = document.getElementById('lang-toggle');
     if (!btn) return;
-    try { if (localStorage.getItem(HINT)) return; } catch (e) { /* nessuna memoria: lo mostriamo */ }
+    try {
+      if (localStorage.getItem(HINT_DONE) || sessionStorage.getItem(HINT_SEEN)) return;
+    } catch (e) { /* nessuna memoria: lo mostriamo */ }
+    document.querySelectorAll('[data-lang-toggle]').forEach((b) => b.addEventListener('click', () => {
+      try { localStorage.setItem(HINT_DONE, '1'); } catch (e) { /* va bene lo stesso */ }
+    }));
 
+    // appena l'intro sparisce (il preloader diventa trasparente), con una piccola pausa
     let tries = 0;
     const waitIntro = () => {
       const pre = document.getElementById('preloader');
-      const introOn = pre && pre.style.display !== 'none' && getComputedStyle(pre).display !== 'none';
-      if (introOn && tries++ < 60) { setTimeout(waitIntro, 300); return; }
-      setTimeout(() => showHint(btn), 900);
+      const introOn = pre && pre.style.display !== 'none' && pre.style.opacity !== '0' &&
+        getComputedStyle(pre).display !== 'none';
+      if (introOn && tries++ < 100) { setTimeout(waitIntro, 150); return; }
+      setTimeout(() => showHint(btn), 700);
     };
     waitIntro();
   }
@@ -199,7 +212,7 @@
     const inMenu = !!(menuBtn && menuBtn.offsetParent && getComputedStyle(menuBtn).display !== 'none');
     const btn = inMenu ? menuBtn : langBtn;
     if (!btn.offsetParent) return;                       // pulsante nascosto: niente fumetto
-    try { localStorage.setItem(HINT, '1'); } catch (e) { /* va bene lo stesso */ }
+    try { sessionStorage.setItem(HINT_SEEN, '1'); } catch (e) { /* va bene lo stesso */ }
 
     const en = lang === 'en';
     const title = inMenu ? (en ? 'Language is in this menu' : 'La lingua è in questo menu')
@@ -242,7 +255,7 @@
       hint.classList.remove('is-in');
       setTimeout(() => hint.remove(), 350);
     };
-    const timer = setTimeout(close, 8000);
+    const timer = setTimeout(close, 12000);
     hint.querySelector('.lh-close').addEventListener('click', close);
     btn.addEventListener('click', close);
   }

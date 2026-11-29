@@ -18,7 +18,7 @@ Un sito che si sintonizza su tre canali, R, G e B, come i tre colori di uno sche
 - **12 progetti, ognuno con la sua pagina.** Ogni scheda ha un layout costruito sul progetto: riviste da sfogliare, un mini gioco, un sipario che si apre, un logo che segue il puntatore.
 - **Un avatar 3D che parla.** La mia testa modellata in Blender, resa come su un Nintendo DS: segue il cursore, si trascina, commenta quello che guardi e ogni tanto fa qualcosa di buffo.
 - **Una claw machine 2D** con fisica vera: ogni capsula pescata apre un progetto.
-- **Italiano e inglese**, con la scelta ricordata nel browser.
+- **Inglese e italiano**: chi arriva la prima volta vede il sito in inglese, con un fumetto che indica il pulsante IT / EN. La scelta resta ricordata nel browser.
 - **Pensato anche per il telefono**: menu ☰, gesti col dito, layout dedicati.
 
 | Progetti sul filo | Una scheda progetto |
@@ -135,7 +135,7 @@ archive/                   versioni precedenti (claw machine 3D, avatar 2D)
 
 ### Tradurre un testo
 
-Il sito è scritto in italiano. Per tradurre un testo nuovo aggiungi una riga a `js/i18n-en.js`: la chiave è il testo italiano esatto, il valore è l'inglese. Le frasi con una parte variabile vanno in `I18N_EN_RULES`. I testi disegnati su canvas passano da `window.i18n.t()`.
+Il sito è scritto in italiano e alla prima visita si mostra in inglese (`js/i18n.js`). Il fumetto sotto IT / EN compare a ogni visita finché il visitatore non usa il pulsante. Per tradurre un testo nuovo aggiungi una riga a `js/i18n-en.js`: la chiave è il testo italiano esatto, il valore è l'inglese. Le frasi con una parte variabile vanno in `I18N_EN_RULES`. I testi disegnati su canvas passano da `window.i18n.t()`.
 
 ### Aggiornare l'avatar
 
@@ -145,7 +145,7 @@ Esporta da Blender in `Avatar/Avatar.glb`, poi:
 python3 tools/glbprune.py Avatar/Avatar.glb assets/avatar/jacopo-head.glb alta
 ```
 
-Il comando toglie la scansione fotografica “alta” (1,4 MB → 170 KB). Le parti si riconoscono dal nome che hanno in Blender: `testa`, `occhi`, `sopracciglia`, `capelli`, `Occhiali`. Sorriso, carnagione e intensità del retino si regolano con `SMILE`, `SKIN_TONE` e `DITHER` in cima a `js/heroAvatar.js`.
+Il comando toglie la scansione fotografica “alta” (1,4 MB → 170 KB). Poi alza il numero dopo `?v=` in `MODEL_URL`, in cima a `js/heroAvatar.js`, così i browser scaricano la testa nuova. Le parti si riconoscono dal nome che hanno in Blender: `testa`, `occhi`, `sopracciglia`, `capelli`, `Occhiali`. Sorriso, carnagione e intensità del retino si regolano con `SMILE`, `SKIN_TONE` e `DITHER` in cima a `js/heroAvatar.js`.
 
 ---
 

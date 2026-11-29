@@ -24,7 +24,7 @@
  */
 
 (function () {
-  const MODEL_URL = 'assets/avatar/jacopo-head.glb';
+  const MODEL_URL = 'assets/avatar/jacopo-head.glb?v=2';   // alza il numero quando cambi il modello
   const HEAD_H = 2.25;               // altezza della testa in unità di scena
   const DS_LINES = 128;              // righe di pixel "DS" sull'altezza del riquadro
   const DITHER = 12;                 // livelli per canale del retino: meno livelli = retino più evidente

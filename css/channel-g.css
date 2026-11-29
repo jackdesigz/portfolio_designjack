@@ -16,7 +16,7 @@
   --gx-paper: #EEF5E6;
   --gx-lime: #B8F23A;
   --gx-acid: #7CFF4F;
-  --gx-noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --gx-noise: none; /* rumore tolto: sembrava neve da televisore */
   --gx-bricks: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='48'%3E%3Cg stroke='%23000' stroke-opacity='.32' stroke-width='2' fill='none'%3E%3Cpath d='M0 1H96M0 25H96M1 0V24M49 24V48'/%3E%3C/g%3E%3C/svg%3E");
 }
 
