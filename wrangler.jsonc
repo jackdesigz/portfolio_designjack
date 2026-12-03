@@ -1,0 +1,14 @@
+// Configurazione Cloudflare: pubblica il sito statico dalla cartella dist/.
+// Prima di ogni pubblicazione "npx wrangler deploy" esegue build.command,
+// che copia in dist/ solo i file usati dal sito (vedi tools/build-site.sh).
+{
+  // Deve coincidere con il nome del Worker nella dashboard Cloudflare
+  "name": "portfolio-designjack",
+  "compatibility_date": "2026-11-01",
+  "build": {
+    "command": "sh tools/build-site.sh"
+  },
+  "assets": {
+    "directory": "./dist"
+  }
+}
