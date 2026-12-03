@@ -30,8 +30,21 @@ body.channel-b-active #main-nav {
   border-bottom: 1px solid #7CC6EE !important;
   box-shadow: 0 4px 18px rgba(0, 80, 150, 0.18) !important;
 }
-body.channel-b-active .brand-name { color: var(--bx-navy) !important; }
-body.channel-b-active .brand-name .brand-jack { color: #1AA7EC !important; }
+body.channel-b-active .brand-name { color: var(--ink) !important; }
+/* "jack" in B: lettere di gel lucido Frutiger Aero (riflesso netto a metà altezza),
+   così si distingue dal "jack" piatto del canale R */
+body.channel-b-active .brand-name .brand-jack {
+  color: transparent !important;
+  background: linear-gradient(180deg, #9EE4FF 0%, #46BDF5 47%, #0E86D6 53%, #0A5FAE 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  font-size: 1.12em;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  margin-left: 1px;
+  filter: drop-shadow(0 1px 0 #FFFFFF) drop-shadow(0 2px 3px rgba(0, 80, 150, 0.35));
+  transform: translateY(1px);
+}
 body.channel-b-active .nav-left::after {
   content: 'frutiger marine // contatti' !important;
   color: #3C7FB5 !important;

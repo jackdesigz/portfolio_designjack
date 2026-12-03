@@ -36,7 +36,7 @@ Un sito che si sintonizza su tre canali, R, G e B, come i tre colori di uno sche
 | | Stile | Sezioni |
 |---|---|---|
 | **R — Realizzazioni & Ricreazione** | Bauhaus su carta, monitor CRT. Font Jost. | Presentazione con l'avatar e un pennello retinato che scopre una composizione nascosta · **Progetti su filo**: fogli appesi che oscillano, da trascinare · **Catalogo** con filtri · **Toy Claw Machine** |
-| **G — Germogli & Graffiti** | Muro notturno, spray, adesivi. Font Bricolage Grotesque, Sedgwick Ave Display, Fraunces. | Tag “jack” con le colature · Chi sono, con una carta d'identità ad adesivi · Il percorso di studi come livelli di un gioco · La cassetta degli attrezzi · Cosa faccio · Fuori orario (videogiochi e 3D) · Come lavoro |
+| **G — Germogli & Graffiti** | Muro notturno, spray, adesivi. Font Bricolage Grotesque, Sedgwick Ave Display, Fraunces. | Tag “jack” con le colature · Chi sono, con una carta d'identità ad adesivi · Il percorso di studi come livelli di un gioco · La cassetta degli attrezzi · Cosa faccio · Come lavoro · in fondo The Legend of Jack, un piccolo gioco d'avventura con tre dungeon che si apre in una finestra a tutto schermo |
 | **B — Bolle & Bottiglie** | Frutiger Aero, vetro lucido e mare. Font Hind. | Superficie con sole e delfino · Discesa sott'acqua · Contatti (email da copiare, Instagram, LinkedIn) · Messaggio in bottiglia · Domande frequenti con l'avatar |
 
 In tutti i canali ci sono il pulsante **CATALOGO**, lo switch **IT / EN**, il **music player** (un disco incastrato nel bordo che suona due brani di Ikigai) e un easter egg col Konami code.
@@ -107,6 +107,7 @@ js/
   project*.js              layout dedicati (Editorial, Brand, Gelato, Champar, Ikigai, Bosch, designjack)
   hangingCatalog.js        progetti sul filo
   crane2d.js · clawPhysics2D.js   claw machine
+  legendOfJack.js          gioco d'avventura del canale G
   heroAvatar.js · avatarPilot.js  avatar 3D e i suoi spostamenti
   i18n.js · i18n-en.js     italiano / inglese
   navMenu.js               menu ☰ su telefono

@@ -26,9 +26,9 @@
   <!-- Custom Stylesheet & Favicon -->
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Hind:wght@300;400;500;600;700&family=Montserrat:wght@100;200;400;500;600&family=Rajdhani:wght@500;600;700&family=Rubik:wght@400;500;700&family=Sedgwick+Ave+Display&family=Anton&family=Michroma&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Special+Elite&family=Barlow+Condensed:wght@700&family=Italiana&family=Poppins:wght@300;400;500;600&family=Noto+Serif+JP:wght@600&family=Fraunces:opsz,wght,SOFT,WONK@9..144,500..800,0..100,0..1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=7.6">
-  <link rel="stylesheet" href="css/channel-g.css?v=2.8">
-  <link rel="stylesheet" href="css/channel-b.css?v=2.11">
+  <link rel="stylesheet" href="css/styles.css?v=7.7">
+  <link rel="stylesheet" href="css/channel-g.css?v=2.11">
+  <link rel="stylesheet" href="css/channel-b.css?v=2.13">
   <link rel="stylesheet" href="css/music-player.css?v=1.3">
   <link rel="stylesheet" href="css/project-champar.css?v=1.8">
   <link rel="stylesheet" href="css/project-brand.css?v=1.8">
@@ -514,17 +514,6 @@
           </div>
         </section>
 
-        <!-- FUORI ORARIO: la passione per videogiochi e 3D; i progetti fatti in Blender si aprono da qui -->
-        <section class="gx-game" id="gx-game" aria-labelledby="gx-game-title">
-          <div class="gx-game-screen">
-            <p class="gx-game-hud" aria-hidden="true"><span>P1 JACK</span><span class="gx-game-score">SCORE <b>000000</b></span></p>
-            <h2 class="gx-h2" id="gx-game-title">Fuori <em>orario</em></h2>
-            <p class="gx-game-text">Nel tempo libero studio l’industria dei videogiochi e come si sviluppano giochi ed esperienze interattive. Uso strumenti standard del settore come <strong>Unreal Engine</strong> e <strong>Blender</strong>, e alcune cose sono finite anche nel portfolio.</p>
-            <div class="gx-game-list" data-soft="Blender"></div>
-            <button type="button" class="gx-btn gx-btn-lime gx-game-start">▶ Premi start</button>
-          </div>
-        </section>
-
         <!-- COME LAVORO: la filosofia di design in quattro regole, come manifesti attaccati al muro -->
         <section class="gx-how" id="gx-how" aria-labelledby="gx-how-title">
           <header class="gx-sec-head">
@@ -553,6 +542,22 @@
               <p>Quando posso, il progetto si usa: si sfoglia, si gioca, si trascina. Se qualcuno ci mette le mani, se lo ricorda.</p>
             </li>
           </ol>
+        </section>
+
+        <!-- THE LEGEND OF JACK: anteprima; il gioco si apre nella finestra #lj-window (js/legendOfJack.js) -->
+        <section class="lj" id="lj" aria-labelledby="lj-title">
+          <div class="lj-teaser">
+            <div class="lj-teaser-copy">
+              <p class="lj-kicker">minigioco</p>
+              <h2 class="gx-h2" id="lj-title">The Legend of <em>Jack</em></h2>
+              <p class="lj-teaser-text">Un piccolo gioco d’avventura: esplora, trova i tre dungeon e recupera i canali R, G e B. Ognuno sblocca un potere nuovo.</p>
+              <button type="button" class="gx-btn gx-btn-lime lj-play" data-lj-play>▶ Play</button>
+            </div>
+            <button type="button" class="lj-teaser-shot" data-lj-play aria-label="Gioca a The Legend of Jack">
+              <canvas class="lj-preview" width="256" height="208" aria-hidden="true"></canvas>
+              <span class="lj-teaser-badge" aria-hidden="true">▶ Play</span>
+            </button>
+          </div>
         </section>
 
         <footer class="gx-footer">
@@ -840,6 +845,55 @@
   <!-- ===================================================================
        MODAL 1: APERTURA DELLA CAPSULA TOY (SPLIT 3D)
        =================================================================== -->
+  <!-- THE LEGEND OF JACK: finestra di gioco (avatar a sinistra, schermo, comandi a destra) -->
+  <div id="lj-window" class="lj-window" role="dialog" aria-modal="true" aria-labelledby="lj-win-title" hidden>
+    <header class="lj-win-bar">
+      <p class="lj-win-title" id="lj-win-title">The Legend of <em>Jack</em></p>
+      <button type="button" class="lj-close" data-lj-close aria-label="Chiudi il gioco">✕</button>
+    </header>
+    <div class="lj-win-body">
+      <aside class="lj-side-avatar">
+        <p class="lj-avatar-say" id="lj-avatar-say" aria-live="polite" data-i18n-skip hidden></p>
+        <div class="lj-avatar" id="lj-avatar"></div>
+      </aside>
+      <div class="lj-stage">
+        <div class="lj-screen">
+          <canvas id="lj-canvas" width="256" height="208" tabindex="0" aria-label="The Legend of Jack, schermo di gioco"></canvas>
+          <p class="lj-toast" aria-hidden="true" data-i18n-skip></p>
+          <div class="lj-overlay" id="lj-overlay" data-i18n-skip>
+            <p class="lj-overlay-title">The Legend of Jack</p>
+            <p class="lj-overlay-text"></p>
+            <div class="lj-overlay-actions">
+              <button type="button" class="gx-btn gx-btn-lime lj-ov-main">▶ Gioca</button>
+              <button type="button" class="gx-btn gx-btn-ghost gx-btn-small lj-ov-sec" hidden></button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <aside class="lj-side-controls">
+        <div class="lj-keys">
+          <p class="lj-keys-title">Comandi</p>
+          <ul>
+            <li><span class="lj-k"><kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd></span> <span>muoviti</span></li>
+            <li><span class="lj-k"><kbd>Spazio</kbd></span> <span>matita</span></li>
+            <li><span class="lj-k"><kbd>K</kbd></span> <span>usa il potere</span></li>
+            <li><span class="lj-k"><kbd>Q</kbd></span> <span>cambia potere</span></li>
+            <li><span class="lj-k"><kbd>Esc</kbd></span> <span>pausa</span></li>
+          </ul>
+          <p class="lj-keys-note">Si va una casella alla volta. Trova i tre dungeon: a nord, a ovest e a est della Radura.</p>
+        </div>
+        <div class="lj-pad">
+          <div class="lj-dpad" aria-label="Croce direzionale"><span class="lj-dpad-x"></span><span class="lj-dpad-y"></span></div>
+          <div class="lj-btns">
+            <button type="button" class="lj-btn is-sw" data-k="switch" aria-label="Cambia potere">⇄</button>
+            <button type="button" class="lj-btn is-b" data-k="power" aria-label="Usa il potere">B</button>
+            <button type="button" class="lj-btn is-a" data-k="attack" aria-label="Matita">A</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
   <div id="capsule-modal-overlay" class="modal-overlay" role="dialog" aria-modal="true">
     <button type="button" class="modal-x" id="btn-capsule-close" aria-label="Chiudi" title="Chiudi (Esc)"><span aria-hidden="true"></span></button>
     <div class="capsule-modal-card">
@@ -960,15 +1014,15 @@
   </div>
 
   <!-- Scripts -->
-  <script src="js/i18n-en.js?v=1.7"></script>
+  <script src="js/i18n-en.js?v=1.9"></script>
   <script src="js/i18n.js?v=1.4"></script>
   <script src="js/navMenu.js?v=1.0"></script>
   <script src="js/projects.js?v=6.9"></script>
   <script src="js/softwareIcons.js?v=1.1"></script>
   <script src="js/audio.js?v=4.0"></script>
-  <script src="js/avatarPilot.js?v=3.6"></script>
+  <script src="js/avatarPilot.js?v=3.9"></script>
   <script src="js/musicPlayer.js?v=1.8"></script>
-  <script src="js/heroAvatar.js?v=5.7"></script>
+  <script src="js/heroAvatar.js?v=5.8"></script>
   <script src="js/hangingCatalog.js?v=5.4"></script>
   <script src="js/dither.js?v=4.3"></script>
   <script src="js/clawPhysics2D.js?v=4.6"></script>
@@ -981,7 +1035,8 @@
   <script src="js/projectIkigai.js?v=1.1"></script>
   <script src="js/projectBosch.js?v=2.3"></script>
   <script src="js/modal.js?v=5.7"></script>
-  <script src="js/channels.js?v=2.10"></script>
+  <script src="js/channels.js?v=2.11"></script>
+  <script src="js/legendOfJack.js?v=1.3"></script>
   <script src="js/main.js?v=5.9"></script>
   <script src="js/konami.js?v=1.1"></script>
 

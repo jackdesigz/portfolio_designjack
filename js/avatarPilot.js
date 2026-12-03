@@ -64,8 +64,7 @@
     ['.gx-level.is-now', 'Il livello in corso: Modartech.'],
     ['.gx-level.is-next', 'Il prossimo livello? Videogiochi, spero.'],
     ['.gx-tool', 'Staccalo pure, è un adesivo.'],
-    ['.gx-cart', (el) => `${el.textContent.trim()}: fatto anche con Blender.`],
-    ['.gx-game-start', 'Player 1, pronto?'],
+    ['.lj-play', 'Recupera i tre canali, conto su di te!'],
     // Canale B
     ['.bx-copy', 'Copia e incolla, facile.'],
     ['.bx-contact-insta', 'Su Instagram mi trovi come @jacopo.febi.'],
@@ -89,8 +88,8 @@
     g: [
       'Benvenuto nel mio lato fuori orario.',
       'Organico, ma crudo. Come piace a me.',
-      'Più giù c’è un muro libero: spruzza!',
-      'Gli adesivi in alto si staccano davvero.'
+      'Gli adesivi in alto si staccano davvero.',
+      'In fondo c’è un gioco: The Legend of Jack!'
     ],
     b: [
       'Scrivimi pure, rispondo davvero.',

@@ -67,6 +67,7 @@
   ];
 
   const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+  const OUTLINE_EXTRA = 1.5;   // contorno: px di schermo in più oltre al pixel DS
   const tk0 = (av) => av.talk.open;
   function smooth(a, b, x) {
     const t = clamp((x - a) / (b - a), 0, 1);
@@ -679,23 +680,26 @@
           uMix: { value: 0 },
           uBlock: { value: 3 },
           uInk: { value: new THREE.Vector3(0.09, 0.07, 0.06) },
-          uLevels: { value: DITHER }
+          uLevels: { value: DITHER },
+          uOut: { value: 1.5 }
         },
         vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }',
         fragmentShader: [
           'uniform sampler2D tDiffuse; uniform sampler2D tBayer;',
-          'uniform vec2 uRes; uniform vec3 uTint; uniform float uMix; uniform float uBlock; uniform vec3 uInk; uniform float uLevels;',
+          'uniform vec2 uRes; uniform vec3 uTint; uniform float uMix; uniform float uBlock; uniform vec3 uInk; uniform float uLevels; uniform float uOut;',
           'varying vec2 vUv;',
+          'float filled(vec2 q){ return step(0.95, texture2D(tDiffuse, (floor(q) + 0.5) / uRes).a); }',
           'void main(){',
           '  vec2 px = floor(vUv * uRes);',                          // pixel "DS"
           '  vec2 uv = (px + 0.5) / uRes;',
           '  vec4 c = texture2D(tDiffuse, uv);',
           '  float d = texture2D(tBayer, px / 4.0).r - 0.47;',
           '  if (c.a < 0.95) {',
-          // contorno di un pixel attorno alla sagoma (solo accanto a pixel pieni)
-          '    vec2 t = 1.0 / uRes;',
-          '    float n = step(0.95, texture2D(tDiffuse, uv + vec2(t.x, 0.0)).a) + step(0.95, texture2D(tDiffuse, uv - vec2(t.x, 0.0)).a)',
-          '            + step(0.95, texture2D(tDiffuse, uv + vec2(0.0, t.y)).a) + step(0.95, texture2D(tDiffuse, uv - vec2(0.0, t.y)).a);',
+          // contorno attorno alla sagoma: un pixel "DS" pieno più un filo (uOut, in pixel DS),
+          // misurato sullo schermo, con gli angoli appena arrotondati dalle diagonali
+          '    vec2 q = vUv * uRes; float o = uOut; float od = uOut * 0.7071;',
+          '    float n = filled(q + vec2(o, 0.0)) + filled(q - vec2(o, 0.0)) + filled(q + vec2(0.0, o)) + filled(q - vec2(0.0, o))',
+          '            + filled(q + vec2(od, od)) + filled(q - vec2(od, od)) + filled(q + vec2(od, -od)) + filled(q - vec2(od, -od));',
           '    if (n > 0.5) { gl_FragColor = vec4(uInk, 1.0); return; }',
           // ombra semitrasparente: puntini a retino, come la trasparenza del DS
           '    float sa = step(d + 0.5, c.a * 3.0) * 0.3;',
@@ -733,6 +737,8 @@
       this.rt.setSize(rw, rh);
       this.postMat.uniforms.uRes.value.set(rw, rh);
       this.postMat.uniforms.uBlock.value = this.pixel * this.renderer.getPixelRatio();
+      // spessore del contorno: un pixel DS + OUTLINE_EXTRA px di schermo
+      this.postMat.uniforms.uOut.value = 1 + OUTLINE_EXTRA / this.pixel;
     }
 
     // In tutti i canali: solo pixel, senza tinta di colore.

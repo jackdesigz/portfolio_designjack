@@ -5042,6 +5042,14 @@ body.channel-b-active {
   --font-display: var(--font-main);
 }
 
+/* Logo: "design" è sempre uguale (Jost, come nel canale R); cambia solo "jack" */
+.brand-name {
+  --font-main: 'Jost', 'Futura', 'Helvetica Neue', Arial, sans-serif;
+}
+body.channel-b-active .brand-name .brand-jack {
+  --font-main: 'Hind', 'Frutiger', 'Segoe UI', 'Myriad Pro', Arial, sans-serif;
+}
+
 html,
 body,
 body *:not(#preloader-jack),
